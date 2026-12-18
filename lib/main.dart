@@ -43,57 +43,104 @@ class _GamePageState extends State<GamePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Tic Tac Toe')),
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            winner == '' ? 'Turn: $turn' : '$winner wins!',
-            style: const TextStyle(fontSize: 24),
+      appBar: AppBar(
+        title: const Text('Tic Tac Toe'),
+        backgroundColor: const Color(0xFF1E1E2E),
+        foregroundColor: Colors.white,
+        centerTitle: true,
+      ),
+      backgroundColor: const Color(0xFF1E1E2E),
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFF1E1E2E),
+              Color(0xFF0F2A2E),
+            ],
           ),
-          GridView.builder(
-            shrinkWrap: true,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 3,
-            ),
-            itemCount: 9,
-            itemBuilder: (context, index) {
-              return GestureDetector(
-                onTap: () {
-                  if (board[index] == '' && winner == '') {
-                    setState(() {
-                      board[index] = turn;
-                      checkWinner();
-                      turn = turn == 'X' ? 'O' : 'X';
-                    });
-                  }
-                },
-                child: Container(
-                  decoration: BoxDecoration(
-                    border: Border.all(color: Colors.black),
-                  ),
-                  child: Center(
-                    child: Text(
-                      board[index],
-                      style: const TextStyle(fontSize: 48),
-                    ),
+        ),
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                winner == '' ? 'Turn: $turn' : '$winner wins!',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: winner == ''
+                  ? (turn == 'X' ? Colors.cyan : Colors.pinkAccent)
+                  : Colors.white,
                   ),
                 ),
-              );
-            },
+              SizedBox(
+                width: 360,
+                child: GridView.builder(
+                  shrinkWrap: true,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3,
+                  ),
+                  itemCount: 9,
+                  itemBuilder: (context, index) {
+                    return GestureDetector(
+                      onTap: () {
+                        if (board[index] == '' && winner == '') {
+                          setState(() {
+                            board[index] = turn;
+                            checkWinner();
+                            turn = turn == 'X' ? 'O' : 'X';
+                          });
+                        }
+                      },
+                      child: Container(
+                        margin: const EdgeInsets.all(6),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF2A2A3C),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Center(
+                          child: Text(
+                            board[index],
+                            style: TextStyle(
+                              fontSize: 48,
+                              color: board[index] == 'X'
+                                  ? Colors.cyan
+                                  : Colors.pinkAccent,
+                              fontWeight: FontWeight.bold,
+                              shadows: [
+                                Shadow(
+                                  color: board[index] == 'X' ? Colors.cyan : Colors.pinkAccent,
+                                  blurRadius: 20,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 20),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.cyan,
+                  foregroundColor: Colors.black,
+                ),
+                onPressed: () {
+                  setState(() {
+                    board = List.filled(9, '');
+                    turn = 'X';
+                    winner = '';
+                  });
+                },
+                child: const Text('Reset'),
+              ),
+            ],
           ),
-          const SizedBox(height: 20),
-          ElevatedButton(
-            onPressed: () {
-              setState(() {
-                board = List.filled(9, '');
-                turn = 'X';
-                winner = '';
-              });
-            },
-            child: const Text('Reset'),
-          ),
-        ],
+        ),
       ),
     );
   }
